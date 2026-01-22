@@ -18,3 +18,21 @@ app.use(
 app.use(express.json());
 app.use(cookieParser());
 
+//===========token verification=================
+const tokenVerify = async (req, res, next) => {
+  const token = req.cookies?.token;
+  // console.log("value of token in middleware", token);
+  if (!token) {
+    return res.status(401).send({ message: "Unauthorize" });
+  }
+  jwt.verify(token, process.env.ACCESS_TOKEN_SECRET, (err, decoded) => {
+    if (err) {
+      // console.log(err);
+      return res.status(401).send({ message: "Unauthorize" });
+    }
+    // console.log("value in the token", decoded);
+    req.user = decoded;
+    next();
+  });
+};
+
