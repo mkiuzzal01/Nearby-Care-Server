@@ -48,3 +48,21 @@ const client = new MongoClient(uri, {
 });
 
 async function run() {
+  try {
+    // await client.connect();
+
+    const allServiceCollection = client
+      .db("Nearby_Care")
+      .collection("All_Services");
+    const appointmentBookingCollection = client
+      .db("Nearby_Care")
+      .collection("Appointment_Booking");
+    const Contact_Us_Collection = client
+      .db("Nearby_Care")
+      .collection("Contact_Us_Collection");
+
+
+  } finally {
+  }
+}
+run().catch(console.dir);
