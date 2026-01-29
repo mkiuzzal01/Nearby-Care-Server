@@ -61,6 +61,12 @@ async function run() {
       .db("Nearby_Care")
       .collection("Contact_Us_Collection");
 
+    //============get related route=========
+    app.get("/Services", async (req, res) => {
+      const result = await allServiceCollection.find().toArray();
+      res.send(result);
+    });
+
 
   } finally {
   }
