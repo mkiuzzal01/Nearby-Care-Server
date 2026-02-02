@@ -67,6 +67,16 @@ async function run() {
       res.send(result);
     });
 
+    app.get("/Services_count", async (req, res) => {
+      const search = req.query.search;
+      let query = {};
+      if (search) {
+        query = { expertise: { $regex: search, $options: "i" } };
+      }
+      const numbers = await allServiceCollection.countDocuments(query);
+      res.send({ numbers });
+    });
+
 
   } finally {
   }
