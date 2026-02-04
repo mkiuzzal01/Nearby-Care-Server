@@ -100,6 +100,15 @@ async function run() {
       res.send(result);
     });
 
+    app.get("/Manage_Appointment/:email", tokenVerify, async (req, res) => {
+      if (req.user.email !== req.params.email) {
+        return res.status(403).send({ message: "forbidden access" });
+      }
+      const email = req.params.email;
+      const query = { doctorEmail: email };
+      const result = await allServiceCollection.find(query).toArray();
+      res.send(result);
+    });
 
   } finally {
   }
