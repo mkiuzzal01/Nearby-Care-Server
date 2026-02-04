@@ -109,6 +109,15 @@ async function run() {
       const result = await allServiceCollection.find(query).toArray();
       res.send(result);
     });
+    app.get("/Booked_Appointment/:email", tokenVerify, async (req, res) => {
+      if (req.user.email !== req.params.email) {
+        return res.status(403).send({ message: "forbidden access" });
+      }
+      const email = req.params.email;
+      const query = { "user.user_Email": email };
+      const result = await appointmentBookingCollection.find(query).toArray();
+      res.send(result);
+    });
 
   } finally {
   }
