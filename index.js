@@ -128,6 +128,13 @@ async function run() {
       res.send(result);
     });
 
+    //=========post related route =======================
+    app.post("/Add_Appointment", tokenVerify, async (req, res) => {
+      const doc = req.body;
+      const result = await allServiceCollection.insertOne(doc);
+      res.send(result);
+    });
+
 
   } finally {
   }
