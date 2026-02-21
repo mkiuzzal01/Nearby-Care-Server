@@ -135,6 +135,11 @@ async function run() {
       res.send(result);
     });
 
+    app.post("/Book_Appointment", tokenVerify, async (req, res) => {
+      const doc = req.body;
+      const result = await appointmentBookingCollection.insertOne(doc);
+      res.send(result);
+    });
 
   } finally {
   }
