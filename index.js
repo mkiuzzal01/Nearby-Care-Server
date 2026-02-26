@@ -140,6 +140,12 @@ async function run() {
       const result = await appointmentBookingCollection.insertOne(doc);
       res.send(result);
     });
+    app.post("/Contact_us", async (req, res) => {
+      const doc = req.body;
+      const result = await Contact_Us_Collection.insertOne(doc);
+      res.send(result);
+    });
+
 
   } finally {
   }
