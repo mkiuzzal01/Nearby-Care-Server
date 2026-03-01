@@ -146,6 +146,14 @@ async function run() {
       res.send(result);
     });
 
+    //===================delete relate route ===================
+    app.delete("/Delete_Appointment/:id", tokenVerify, async (req, res) => {
+      const id = req.params.id;
+      const query = { _id: new ObjectId(id) };
+      const result = await allServiceCollection.deleteOne(query);
+      res.send(result);
+    });
+
 
   } finally {
   }
