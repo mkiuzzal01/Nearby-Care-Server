@@ -154,6 +154,17 @@ async function run() {
       res.send(result);
     });
 
+    app.delete(
+      "/Delete_Booked_Appointment/:id",
+      tokenVerify,
+      async (req, res) => {
+        const id = req.params.id;
+        const query = { _id: new ObjectId(id) };
+        const result = await appointmentBookingCollection.deleteOne(query);
+        res.send(result);
+      }
+    );
+
 
   } finally {
   }
