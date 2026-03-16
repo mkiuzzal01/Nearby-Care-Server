@@ -165,6 +165,31 @@ async function run() {
       }
     );
 
+    //===========Update Related Route ========================
+    app.put("/Update_Appointment/:id", tokenVerify, async (req, res) => {
+      const id = req.params.id;
+      const updated = req.body;
+      const query = { _id: new ObjectId(id) };
+      const options = { upsert: true };
+      const appointment = {
+        $set: {
+          doctorName: updated.doctorName,
+          doctorEmail: updated.doctorEmail,
+          expertise: updated.expertise,
+          location: updated.location,
+          image: updated.image,
+          consultation_cost: updated.consultation_cost,
+          description: updated.description,
+        },
+      };
+      const result = await allServiceCollection.updateOne(
+        query,
+        appointment,
+        options
+      );
+      res.send(result);
+    });
+
 
   } finally {
   }
