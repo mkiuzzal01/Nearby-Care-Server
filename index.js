@@ -190,6 +190,22 @@ async function run() {
       res.send(result);
     });
 
+    app.patch("/Status/:id", tokenVerify, async (req, res) => {
+      const id = req.params.id;
+      const doc = req.body;
+      const query = { _id: new ObjectId(id) };
+      const update = {
+        $set: {
+          "user.status": doc.Status,
+        },
+      };
+      const result = await appointmentBookingCollection.updateOne(
+        query,
+        update
+      );
+      res.send(result);
+    });
+
 
   } finally {
   }
