@@ -228,6 +228,25 @@ async function run() {
       });
     });
 
+    //=============after payment update====================
+    app.patch("/payment-update/:id", tokenVerify, async (req, res) => {
+      const id = req.params.id;
+      const info = req.body;
+      const filter = { _id: new ObjectId(id) };
+      const updateDoc = {
+        $set: {
+          "user.transaction": info.transaction,
+          "user.paymentDate": info.paymentDate,
+        },
+      };
+      const result = await appointmentBookingCollection.updateOne(
+        filter,
+        updateDoc
+      );
+      res.send(result);
+    });
+
+    // userAuthenticate
 
   } finally {
   }
