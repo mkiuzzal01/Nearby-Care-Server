@@ -284,3 +284,11 @@ async function run() {
   }
 }
 run().catch(console.dir);
+
+app.get("/", (req, res) => {
+  res.send("Nearby-Care Server is Running");
+});
+
+app.listen(port, () => {
+  console.log("Nearby-Care server is running on :", port);
+});
