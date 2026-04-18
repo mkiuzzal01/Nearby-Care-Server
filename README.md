@@ -10,3 +10,11 @@
 **Schedule Override: Doctors can update or override their schedules as necessary, ensuring real-time accuracy and availability for patients.
 
 **Patient Feedback: Patients can provide feedback on their experience when booking appointments with doctors, enhancing overall service quality.
+    
+This setup aims to streamline the appointment booking process, improve transparency, and enhance patient-doctor interaction through an online platform.
+
+
+## Feature of this website:
+1. Doctor Appointment Booking: Enabled users to view and book available appointments, and
+   provide issue details before their visit.
+   
