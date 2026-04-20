@@ -18,3 +18,11 @@ This setup aims to streamline the appointment booking process, improve transpare
 1. Doctor Appointment Booking: Enabled users to view and book available appointments, and
    provide issue details before their visit.
    
+2. Online Payment Integration: Integrated secure online payments for appointments.
+
+4. Appointment Management: Developed a doctor dashboard to manage and update
+real-time schedules and take actions based on bookings.
+
+## Uses Technology:
+=> Front-end: HTML, CSS, Tailwind, JavaScript, React js
+
