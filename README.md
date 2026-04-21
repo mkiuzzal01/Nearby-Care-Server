@@ -26,3 +26,10 @@ real-time schedules and take actions based on bookings.
 ## Uses Technology:
 => Front-end: HTML, CSS, Tailwind, JavaScript, React js
 
+=> Backend: Node js, Express js, Jwt
+
+=> Database: MongoDB
+
+=>Authentication: Firebase
+
+## Follow the instructions if running this project on a local machine:
