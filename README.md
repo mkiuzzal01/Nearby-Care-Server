@@ -33,3 +33,6 @@ real-time schedules and take actions based on bookings.
 =>Authentication: Firebase
 
 ## Follow the instructions if running this project on a local machine:
+
+=> npm install
+
