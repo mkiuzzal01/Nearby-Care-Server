@@ -36,3 +36,6 @@ real-time schedules and take actions based on bookings.
 
 => npm install
 
+=> Set up Environment Variables
+
+=> nodemone index.js
